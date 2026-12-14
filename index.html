@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ifeoma Orika</title>
+<meta name="claude:search" content="A personal portfolio site for Ifeoma Orika, who builds data tools for maritime intelligence, sanctions research, regulatory data and revenue operations. As you scroll, a 3D container ship sails across an open ocean while the camera moves around it and the sky turns from dawn to night. Each stop presents a project with live links, ending with contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ea;--dim:#c3cad3;--acc:#ff5a1f;--card:rgba(7,14,24,.58);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:#1d3348 linear-gradient(#3a5a80,#f2b48a 55%,#1d3b4f 56%) fixed;color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+a{color:inherit}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
+body.ready #c{opacity:1}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--acc);z-index:5}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,40px);z-index:4;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{font-weight:800;font-stretch:80%;font-size:20px;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:6px}
+nav a{text-decoration:none;font-size:15px;padding:10px 14px;border-radius:999px;background:rgba(7,14,24,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--acc);border-color:var(--acc);outline:none}
+#hud{position:fixed;left:clamp(16px,4vw,40px);bottom:18px;z-index:4;font-size:13px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
+#hud b{color:var(--ink);font-weight:600}
+#hud .fl{color:var(--ink)}
+#route{position:fixed;right:clamp(16px,4vw,40px);bottom:14px;z-index:4;width:110px;height:150px;pointer-events:none;opacity:.9}
+main{position:relative;z-index:2}
+section{min-height:135vh;display:flex;align-items:center;padding:12vh clamp(16px,5vw,64px)}
+section.r{justify-content:flex-end}
+.card{width:min(520px,100%);background:var(--card);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 80px rgba(0,0,0,.25);opacity:0;transform:translateY(60px) scale(.97);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .card{opacity:1;transform:none}
+.k{display:block;font-size:14px;color:var(--acc);font-weight:700;margin-bottom:10px}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.05;font-weight:800;font-stretch:78%;margin:0 0 18px}
+h2 span{display:block;overflow:hidden}
+h2 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in h2 span i{transform:none}
+.in h2 span:nth-child(2) i{transition-delay:.08s}.in h2 span:nth-child(3) i{transition-delay:.16s}.in h2 span:nth-child(4) i{transition-delay:.24s}
+p{margin:0 0 14px;color:#e3e7ec}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.stat{border-top:2px solid var(--line);padding-top:10px}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);line-height:1;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}
+.stat.hot{border-color:var(--acc)}.stat.hot b{color:var(--acc)}
+.stat span{font-size:14px;color:var(--dim);line-height:1.35;display:block;margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:background .25s,border-color .25s,transform .25s}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#1a0a03}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:#fff;outline:none}
+.btn svg{width:16px;height:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--dim)}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+.proj{border-top:1px solid var(--line);padding:16px 0 4px}
+.proj h3{margin:0 0 6px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.proj h3 a{font-size:14px;font-weight:600;color:var(--acc);white-space:nowrap;text-decoration:none;padding:6px 0}
+.proj p{font-size:15px;margin:0 0 8px}
+.grades{display:flex;gap:6px;margin:14px 0 4px;font-size:13px;color:var(--dim);align-items:center;flex-wrap:wrap}
+.grades i{width:14px;height:14px;border-radius:3px;display:inline-block;vertical-align:-2px;margin-right:4px}
+/* hero */
+#hero{min-height:100vh;align-items:flex-end;padding-bottom:14vh}
+#hero .wrap{max-width:900px}
+#hero h1{font-size:clamp(56px,12vw,150px);line-height:.88;font-weight:900;font-stretch:72%;margin:0 0 22px;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+#hero h1 span{display:inline-block;overflow:hidden;padding-bottom:.06em;vertical-align:top}
+#hero h1 span i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+body.go #hero h1 span i{transform:none}
+#hero h1 span:nth-child(2) i{transition-delay:.12s}
+#hero .lead{font-size:clamp(19px,2.3vw,26px);line-height:1.3;max-width:640px;font-weight:500;margin:0 0 18px;text-shadow:0 2px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);transition:1.2s .4s cubic-bezier(.2,.8,.2,1)}
+#hero .tags{display:flex;flex-wrap:wrap;gap:8px;opacity:0;transition:opacity 1.2s .7s}
+#hero .tags span{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(7,14,24,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+#hero .tags span.a{background:var(--acc);border-color:var(--acc);color:#1a0a03;font-weight:600}
+#hero .lead.sup{font-size:clamp(16px,1.6vw,19px);font-weight:400;color:#eef1f4;margin-bottom:22px}
+body.go #hero .lead,body.go #hero .tags{opacity:1;transform:none}
+.cue{margin-top:34px;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;opacity:.85}
+.cue i{width:1px;height:42px;background:linear-gradient(var(--ink),transparent);display:block;animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.me{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.me img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);flex:none}
+.me p{margin:0;font-size:15px;color:var(--dim)}
+.job{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;border-top:1px solid var(--line);padding:12px 0}
+.job b{font-size:16px}
+.job small{font-size:13px;color:var(--dim)}
+.job p{font-size:15px;margin:4px 0 0}
+#contact{min-height:120vh;justify-content:center;text-align:center}
+#contact .card{width:min(640px,100%)}
+#contact h2{font-size:clamp(40px,7vw,80px)}
+#contact .links{justify-content:center}
+.mail{font-size:clamp(17px,2.4vw,22px);font-weight:600;word-break:break-all}
+footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--dim);padding:0 16px 70px}
+.nogl #c{display:none}
+@media(max-width:760px){
+ section,section.r{align-items:flex-end;justify-content:center;padding:8vh 14px 14vh;min-height:150vh}
+ #hero{padding-bottom:16vh}
+ .card{padding:22px;border-radius:18px}
+ nav a{padding:9px 11px;font-size:14px}
+ nav a.x{display:none}
+ #route{display:none}
+ #hud{bottom:10px;left:10px;gap:10px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(7,14,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ #hud .h2{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important}
+ .card,h2 span i,#hero h1 span i,#hero .lead,#hero .tags{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<header>
+ <a class="logo" href="#hero">Ifeoma Orika</a>
+ <nav aria-label="Sections"><a href="#flags">Projects</a><a class="x" href="#work">Work</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section id="hero" data-i="0">
+ <div class="wrap">
+  <h1><span><i>Ifeoma</i></span> <span><i>Orika</i></span></h1>
+  <p class="lead">I build data tools that help teams make better decisions about vessels, trade and risk.</p>
+  <p class="lead sup">Working across maritime intelligence, sanctions research, regulatory data and commercial operations.</p>
+  <div class="tags"><span class="a">Maritime Intelligence</span><span class="a">Sanctions &amp; Trade Research</span><span class="a">Revenue Operations</span><span>Python, SQL, dbt, HubSpot</span></div>
+  <div class="cue"><i></i>Scroll to explore</div>
+ </div>
+</section>
+
+<section id="intro" data-i="1">
+ <div class="card">
+  <span class="k">What I do</span>
+  <h2><span><i>Turning operational data into decisions teams can act on</i></span></h2>
+  <p>A vessel changes its flag. A ship disappears from AIS coverage. A port publishes figures that cannot easily be compared with its neighbours. A regulation changes what a company is required to do.</p>
+  <p>These are different problems, but they share a common need: making fragmented information useful.</p>
+  <p>I build data workflows, research tools and operational systems that help teams investigate these changes, identify patterns and act on what they find. My work spans maritime operations, sanctions and regulatory intelligence, trade data and revenue operations.</p>
+  <p>My background combines an LL.B from the University of Ibadan with experience in business development, CRM operations, partnerships, contracts and technical research. I work with both the underlying data and the commercial or regulatory context around it.</p>
+ </div>
+</section>
+
+<section id="flags" class="r" data-i="2">
+ <div class="card">
+  <span class="k">Flag Changes After Sanctions</span>
+  <h2><span><i>27 sanctioned vessels recorded under flags of landlocked states</i></span></h2>
+  <p>I matched 663 vessels on the UK Sanctions List, using their IMO numbers, against vessel identity and flag histories in Global Fishing Watch data. I then examined candidate flag changes recorded after designation.</p>
+  <p>The analysis identified 408 candidate post-designation flag changes. Of these, 27 involved landlocked flag states, including 18 vessels recorded under the flag of Malawi.</p>
+  <div class="stats">
+   <div class="stat"><b data-n="663">663</b><span>vessels on the UK Sanctions List</span></div>
+   <div class="stat"><b data-n="408">408</b><span>candidate flag changes after designation</span></div>
+   <div class="stat hot"><b data-n="27">27</b><span>changes involving landlocked flag states</span></div>
+   <div class="stat hot"><b data-n="18">18</b><span>vessels recorded under Malawi's flag</span></div>
+  </div>
+  <p>UNCLOS Article 91 provides for a genuine link between a ship and its flag State. This project examines how historical flag records can help identify patterns that warrant closer scrutiny.</p>
+  <div class="links"><a class="btn p" href="https://ifeomaorika.github.io/flag-changes-after-sanctions/" target="_blank" rel="noopener">Explore the flag map</a><a class="btn" href="https://github.com/IfeomaOrika/flag-changes-after-sanctions" target="_blank" rel="noopener">View the code</a></div>
+  <p class="note">A change of flag can tell a bigger story.</p>
+ </div>
+</section>
+
+<section id="desk" data-i="3">
+ <div class="card">
+  <span class="k">Vessel Operations Desk</span>
+  <h2><span><i>A vessel-monitoring workspace built around AIS data</i></span></h2>
+  <p>The desk brings vessel activity across four important maritime areas into one workspace: Nigerian waters, Rotterdam, the Singapore Strait and the English Channel.</p>
+  <p>Search by vessel name, MMSI or IMO number. Replay historical movements, examine changes in navigation status and review an exception list designed to surface gaps in AIS observations.</p>
+  <p>The aim is to bring vessel identity, movement history and data-quality exceptions into a single place, giving an operations team a clearer starting point for investigation.</p>
+  <ul class="chips"><li>Python</li><li>Streamlit</li><li>SQLite</li><li>WebSockets</li><li>AIS</li></ul>
+  <div class="links"><a class="btn p" href="https://vessel-operations-desk.streamlit.app" target="_blank" rel="noopener">Open the app</a><a class="btn" href="https://github.com/IfeomaOrika/vessel-operations-desk" target="_blank" rel="noopener">View the code</a></div>
+  <p class="note">The public app uses a demonstration dataset, not a live commercial vessel-monitoring feed.</p>
+ </div>
+</section>
+
+<section id="ports" class="r" data-i="4">
+ <div class="card">
+  <span class="k">West African Port Intelligence</span>
+  <h2><span><i>Seven West African ports. One comparative view.</i></span></h2>
+  <p>Lomé, Tema, Abidjan, Dakar, Lagos, Lekki and Cotonou, brought together for comparison across container throughput, port efficiency, congestion, cost and trade connections with landlocked countries.</p>
+  <p>The challenge was not simply collecting figures. It was making sure that different reporting periods, definitions and levels of data availability were not presented as directly comparable when they were not.</p>
+  <p>Every figure carries its source and a confidence indicator. Where Lagos does not publish a separate port-level container count, the dashboard uses the national figure as a proxy and makes that limitation visible.</p>
+  <ul class="chips"><li>DuckDB</li><li>dbt</li><li>GitHub Actions</li><li>Monthly data rebuilds</li></ul>
+  <div class="links"><a class="btn p" href="https://ifeomaorika.github.io/west-african-port-intelligence/" target="_blank" rel="noopener">Explore the dashboard</a><a class="btn" href="https://github.com/IfeomaOrika/west-african-port-intelligence" target="_blank" rel="noopener">View the code</a></div>
+ </div>
+</section>
+
+<section id="revenue" data-i="5">
+ <div class="card">
+  <span class="k">Revenue Operations</span>
+  <h2><span><i>From product activity to a prioritised sales pipeline</i></span></h2>
+  <p>Four connected projects built around Plait, a fictional SaaS company. The company records are real, while product usage and pipeline activity are simulated. The projects demonstrate the architecture, scoring logic and workflows rather than actual sales performance.</p>
+  <div class="proj"><h3>What Sales Sees <a href="https://github.com/IfeomaOrika/what-sales-sees" target="_blank" rel="noopener">Code</a></h3><p>Connects simulated PostHog product events to Python scoring and HubSpot. Accounts receive an A-to-D grade, with a plain-English explanation of why each account has been prioritised.</p></div>
+  <div class="proj"><h3>External Intent <a href="https://github.com/IfeomaOrika/plait-external-intent" target="_blank" rel="noopener">Code</a></h3><p>Scores real B2B companies using dated job postings, technology signals from their websites and GitHub activity. The accompanying research documents nine problems encountered during real runs and how the methodology was adjusted.</p></div>
+  <div class="proj"><h3>Revenue Warehouse <a href="https://github.com/IfeomaOrika/plait-revenue-warehouse" target="_blank" rel="noopener">Code</a></h3><p>Uses PostgreSQL and dbt to organise accounts into five sales states, rather than simply averaging two scores. The resulting classifications are synchronised back to HubSpot.</p></div>
+  <div class="proj"><h3>Deal Execution <a href="https://github.com/IfeomaOrika/plait-deal-execution" target="_blank" rel="noopener">Code</a></h3><p>An n8n deal desk that routes approvals according to commercial risk. Discounts above 15% go to a sales manager, non-standard terms to finance, and deals above $25,000 to leadership. Approved deals proceed to order-form generation.</p></div>
+  <div class="grades"><span><i style="background:#ff5a1f"></i>A</span><span><i style="background:#ffb347"></i>B</span><span><i style="background:#8fb0c4"></i>C</span><span><i style="background:#46525f"></i>D</span><span>Product signals become account priorities.</span></div>
+ </div>
+</section>
+
+<section id="reg" class="r" data-i="6">
+ <div class="card">
+  <span class="k">Regulatory &amp; Energy Intelligence</span>
+  <h2><span><i>Making regulatory and industry changes easier to investigate</i></span></h2>
+  <div class="proj"><h3>Regulatory Intelligence Engine <a href="https://ifeomaorika.github.io/nigerian-sector-intelligence/regulatory-intelligence-engine.html" target="_blank" rel="noopener">Open</a></h3><p>A structured database of Central Bank of Nigeria circulars, organised around the institutions affected, the requirements introduced, effective dates and actions firms may need to take.</p><p>The underlying data model is designed to accommodate additional regulatory sources, including SEC, data protection and pension regulations.</p></div>
+  <div class="proj"><h3>Nigeria Energy Map 2026 <a href="https://ifeomaorika.github.io/nigerian-sector-intelligence/nigeria-energy-map.html" target="_blank" rel="noopener">Open</a></h3><p>An ownership and asset-tracking project examining Nigeria's export terminals, refineries and deepwater fields following the 2024 and 2025 divestments.</p><p>It brings together an asset database and divestment tracker to make changes in ownership and operating interests easier to follow.</p></div>
+ </div>
+</section>
+
+<section id="work" data-i="7">
+ <div class="card">
+  <span class="k">Work</span>
+  <div class="me"><img src="photo.jpg" alt="Ifeoma Orika" width="76" height="76" loading="lazy"><p>LL.B, University of Ibadan, Second Class Upper. Nigerian Law School, 2026.</p></div>
+  <h2><span><i>Experience across commercial operations, partnerships and research</i></span></h2>
+  <div class="job"><b>Dome Academy</b><small>Operations &amp; CRM, EdTech, 2021–2023</small><p>Managed HubSpot and outreach campaigns involving approximately 5,000 emails, achieving a reported reply rate of around 45%. Helped establish the payment and enrolment workflow used by approximately 200–300 students per cohort.</p></div>
+  <div class="job"><b>Nebula-Q</b><small>Business Development &amp; Partnerships, Web3, 2024–2025</small><p>Developed relationships with more than 25 protocols, supported the introduction of five investors and reported partnership pipeline activity to leadership. Drafted and reviewed partnership, service and non-disclosure agreements.</p></div>
+  <div class="job"><b>Pattern House</b><small>Growth Operations &amp; Legal, Fashion, 2025–2026</small><p>Managed outreach to approximately 2,400 contacts, with reported reply rates of 30–35%. Also supported statutory filings, company records and business administration.</p></div>
+  <div class="job"><b>SaaS Content Brand</b><small>Research &amp; Growth, Remote, US, 2025–2026</small><p>Conducted legal and commercial research for B2B SaaS audiences, supported outreach campaigns and worked on commercial arrangements between partner brands.</p></div>
+  <ul class="chips"><li>Python</li><li>SQL</li><li>dbt</li><li>DuckDB</li><li>PostgreSQL</li><li>Streamlit</li><li>GitHub Actions</li><li>HubSpot</li><li>PostHog</li><li>n8n</li><li>AIS Data</li></ul>
+ </div>
+</section>
+
+<section id="contact" data-i="8">
+ <div class="card">
+  <span class="k">Contact</span>
+  <h2><span><i>Let's talk about the work</i></span></h2>
+  <p>If you work in maritime operations, shipping, trade, sanctions, compliance or revenue operations, I'd be glad to connect.</p>
+  <p>I'm particularly interested in how better data and technology can support operational visibility, commercial decisions and risk monitoring.</p>
+  <p class="mail">ifeomafayeorika@gmail.com</p>
+  <div class="links"><a class="btn p" href="mailto:ifeomafayeorika@gmail.com">Email</a><a class="btn" href="https://www.linkedin.com/in/ifeomafayeorika/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/IfeomaOrika" target="_blank" rel="noopener">GitHub</a></div>
+ </div>
+</section>
+</main>
+<footer>The sea and sky on this page are rendered in code using Three.js. The ship model is "A Full Container Ship" by Mixmamo.studio on Sketchfab, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The vessel is a visual illustration, not a real ship or live tracking feed.</footer>
+
+<div id="hud" aria-hidden="true"><span><b id="pos">6°27′N 3°24′E</b></span><span class="h2">Heading <b id="hdg">250°</b></span><span><b id="sog">14.2</b> kn</span><span class="fl">Flag <b id="flg">Panama</b></span></div>
+<svg id="route" viewBox="0 0 110 150" aria-hidden="true"></svg>
+
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = Math.min(innerWidth, innerHeight) < 700;
+const secs = [...document.querySelectorAll('main section')];
+const bar = document.getElementById('bar');
+
+/* reveal cards */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {threshold: 0.18});
+secs.forEach(s => io.observe(s));
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('go'), 150));
+
+/* count-up stats */
+const statIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  statIO.unobserve(e.target);
+  const el = e.target, n = +el.dataset.n, t0 = performance.now();
+  if (reduce) return;
+  const step = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold: 0.6});
+document.querySelectorAll('[data-n]').forEach(b => statIO.observe(b));
+
+/* voyage readout: Lagos to Rotterdam */
+const route = [[6.45,3.39],[4.6,-1.5],[4.4,-8],[9.5,-15.2],[14.6,-17.9],[21,-18.2],[28,-15.6],[36,-11],[43.5,-9.9],[48.6,-5.8],[50.4,-0.5],[51.1,1.8],[51.95,4.05]];
+const svg = document.getElementById('route');
+const pj = ([la, lo]) => [ (lo + 20) / 26 * 90 + 10, (55 - la) / 52 * 130 + 10 ];
+svg.innerHTML = '<polyline points="' + route.map(p => pj(p).join(',')).join(' ') + '" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="3 3"/><circle id="dot" r="4" fill="#ff5a1f"/><text x="2" y="148" fill="rgba(255,255,255,.6)" font-size="10">Lagos to Rotterdam</text>';
+const dot = document.getElementById('dot');
+const fmt = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.round((a - d) * 60); return d + '°' + String(m).padStart(2, '0') + '′' + (v >= 0 ? p : n); };
+function voyage(f) {
+  const x = Math.min(route.length - 1.0001, Math.max(0, f * (route.length - 1)));
+  const i = Math.floor(x), k = x - i, a = route[i], b = route[i + 1];
+  const la = a[0] + (b[0] - a[0]) * k, lo = a[1] + (b[1] - a[1]) * k;
+  const hd = (Math.atan2((b[1] - a[1]) * Math.cos(la * Math.PI / 180), b[0] - a[0]) * 180 / Math.PI + 360) % 360;
+  document.getElementById('pos').textContent = fmt(la, 'N', 'S') + ' ' + fmt(lo, 'E', 'W');
+  document.getElementById('hdg').textContent = String(Math.round(hd)).padStart(3, '0') + '°';
+  const [px, py] = pj([la, lo]); dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+}
+
+/* scroll position mapped to section index */
+let anchors = [];
+function measure() { anchors = secs.map(s => Math.max(0, s.offsetTop + s.offsetHeight / 2 - innerHeight / 2)); anchors[0] = 0; }
+measure();
+addEventListener('resize', measure);
+const ease = f => { f = Math.min(1, Math.max(0, (f - 0.12) / 0.76)); return f * f * f * (f * (f * 6 - 15) + 10); };
+function sectionT() {
+  const y = scrollY;
+  if (y <= anchors[0]) return 0;
+  for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) return i + ease((y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]));
+  return anchors.length - 1;
+}
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const f = max > 0 ? scrollY / max : 0;
+  bar.style.width = (f * 100) + '%';
+  voyage(f);
+}
+addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+
+if (!window.THREE || !(() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })()) {
+  document.body.classList.add('nogl');
+} else {
+const T = THREE;
+const canvas = document.getElementById('c');
+const renderer = new T.WebGLRenderer({canvas, antialias: !small, powerPreference: 'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(42, 1, 0.5, 6000);
+scene.fog = new T.FogExp2(0xcccccc, 0.0016);
+
+/* time of day palettes: dawn, day, dusk, night */
+const P = [
+  {t: 0,    zen: '#3d5f8c', hor: '#f6b991', sun: '#ffcf9e', dir: [-0.25, 0.10, -1], deep: '#1e4055', amb: 0.62, sunI: 0.95},
+  {t: 0.35, zen: '#2c6db5', hor: '#d3e6f0', sun: '#fff3dc', dir: [0.35, 0.75, 0.6],  deep: '#0d4a66', amb: 0.75, sunI: 1.15},
+  {t: 0.66, zen: '#2a2f62', hor: '#ff8d52', sun: '#ff9c5c', dir: [-1, 0.07, 0.25],  deep: '#1a2a3d', amb: 0.5,  sunI: 0.95},
+  {t: 1,    zen: '#03081a', hor: '#14223b', sun: '#a9bde0', dir: [-0.35, 0.32, -1],  deep: '#040a14', amb: 0.22, sunI: 0.28}
+].map(p => ({...p, zen: new T.Color(p.zen), hor: new T.Color(p.hor), sun: new T.Color(p.sun), deep: new T.Color(p.deep), dir: new T.Vector3(...p.dir).normalize()}));
+
+const U = {
+  uTime: {value: 0}, uFlow: {value: 0}, uZen: {value: new T.Color()}, uHor: {value: new T.Color()},
+  uSunCol: {value: new T.Color()}, uSunDir: {value: new T.Vector3(0, 1, 0)}, uNight: {value: 0},
+  uDeep: {value: new T.Color()}, uCam: {value: new T.Vector3()}
+};
+
+const SKY = `
+uniform vec3 uZen; uniform vec3 uHor; uniform vec3 uSunCol; uniform vec3 uSunDir; uniform float uNight; uniform float uTime;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+vec3 skyCol(vec3 d){
+  float h=clamp(d.y,0.,1.);
+  vec3 c=mix(uHor,uZen,pow(h,.42));
+  if(d.y<0.) c=mix(uHor,uHor*.55,clamp(-d.y*6.,0.,1.));
+  float s=max(dot(d,uSunDir),0.);
+  c+=uSunCol*(pow(s,6.)*.28+pow(s,64.)*.35);
+  c+=uSunCol*smoothstep(.9994,.9997,s)*(2.2-uNight*1.2);
+  return c;
+}`;
+
+/* sky dome */
+const skyMat = new T.ShaderMaterial({
+  uniforms: U, side: T.BackSide, depthWrite: false, fog: false,
+  vertexShader: `varying vec3 vD; void main(){vD=normalize(position);vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_Position.z=gl_Position.w*.9999;}`,
+  fragmentShader: SKY + `varying vec3 vD;
+  void main(){vec3 d=normalize(vD);vec3 c=skyCol(d);
+    if(d.y>0.){vec2 p=d.xz/(d.y+.1)*.9+vec2(uTime*.006,0.);float n=fbm(p);float cl=smoothstep(.52,.85,n)*smoothstep(0.,.3,d.y);
+      vec3 cc=mix(uHor*1.08+uSunCol*.18,vec3(.06,.08,.14),uNight*.85);cc+=uSunCol*pow(max(dot(d,uSunDir),0.),10.)*.4;c=mix(c,cc,cl*.75);
+      vec3 q=floor(d*420.);float st=step(.9975,h21(q.xy+q.z*7.13))*uNight*smoothstep(0.,.25,d.y)*(1.-cl);c+=st*(.6+.4*sin(uTime*3.+q.x));}
+    gl_FragColor=vec4(c,1.);}`
+});
+const sky = new T.Mesh(new T.SphereGeometry(3000, 48, 24), skyMat);
+scene.add(sky);
+
+/* ocean */
+const seg = small ? 200 : 320;
+const oceanGeo = new T.PlaneGeometry(5200, 5200, seg, seg);
+oceanGeo.rotateX(-Math.PI / 2);
+const oceanMat = new T.ShaderMaterial({
+  uniforms: U, fog: false,
+  extensions: {derivatives: true},
+  vertexShader: `uniform float uTime; uniform float uFlow; uniform vec3 uCam; varying vec3 vW; varying vec3 vN; varying float vH;
+  const int NW=4;
+  void main(){
+    vec3 p=position; p.xz+=uCam.xz*0.; vec3 w=(modelMatrix*vec4(p,1.)).xyz;
+    vec2 dirs[4]; dirs[0]=normalize(vec2(1.,.25)); dirs[1]=normalize(vec2(.7,.7)); dirs[2]=normalize(vec2(.25,1.)); dirs[3]=normalize(vec2(1.,-.6));
+    float L[4]; L[0]=96.; L[1]=58.; L[2]=34.; L[3]=22.;
+    float A[4]; A[0]=.85; A[1]=.5; A[2]=.32; A[3]=.2;
+    vec2 xz=w.xz+vec2(uFlow,0.); vec3 d=vec3(0.); vec3 n=vec3(0.,1.,0.);
+    float fade=1.-smoothstep(600.,2200.,length(w.xz-uCam.xz));
+    for(int i=0;i<NW;i++){float k=6.2831/L[i];float c=sqrt(9.8/k)*.9;float f=k*(dot(dirs[i],xz)-c*uTime);float Q=.55/(k*A[i]*4.);
+      float a=A[i]*fade; d.x+=Q*a*dirs[i].x*cos(f); d.z+=Q*a*dirs[i].y*cos(f); d.y+=a*sin(f);
+      n.x-=dirs[i].x*k*a*cos(f); n.z-=dirs[i].y*k*a*cos(f); n.y-=Q*k*a*sin(f);}
+    w+=d; vW=w; vN=n; vH=d.y;
+    gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
+  }`,
+  fragmentShader: SKY + `uniform vec3 uDeep; uniform vec3 uCam; uniform float uFlow; varying vec3 vW; varying vec3 vN; varying float vH;
+  float hw(float x){ if(x>36.){float s=clamp((x-36.)/26.,0.,1.);return 9.6*(1.-pow(s,1.5));} if(x<-44.){float s=clamp((-44.-x)/16.,0.,1.);return 9.6*(1.-.35*s);} return 9.6; }
+  void main(){
+    float dist=length(vW-uCam);
+    vec2 fp=vW.xz+vec2(uFlow,0.);
+    vec3 N=normalize(vN);
+    float df=1.-smoothstep(80.,700.,dist);
+    vec2 g=vec2(0.);
+    g+=vec2(cos(fp.x*.9+fp.y*.35+uTime*2.1),cos(fp.y*.8-fp.x*.2+uTime*1.7))*.09;
+    g+=vec2(cos(fp.x*2.1-fp.y*1.3+uTime*3.3),cos(fp.y*2.4+fp.x*.9+uTime*2.9))*.05;
+    g+=(vec2(vn(fp*.35+uTime*.15),vn(fp.yx*.35-uTime*.12))-.5)*.25;
+    N=normalize(N+vec3(g.x,0.,g.y)*df);
+    vec3 V=normalize(uCam-vW);
+    vec3 R=reflect(-V,N); R.y=abs(R.y);
+    vec3 refl=skyCol(R);
+    float fr=.02+.98*pow(1.-max(dot(N,V),0.),5.);
+    float lit=max(dot(N,uSunDir),0.)*.5+.5;
+    vec3 water=uDeep*(.65+.35*lit)+uDeep*vec3(.2,.6,.5)*clamp(vH*.6,0.,1.)*(1.-uNight);
+    vec3 col=mix(water,refl,clamp(fr,0.,1.)*.9);
+    col+=uSunCol*pow(max(dot(R,uSunDir),0.),260.)*(3.2-uNight*2.)*smoothstep(-.05,.1,uSunDir.y);
+    // foam: along hull, bow wave, wake
+    vec2 lp=vW.xz; float foam=0.;
+    float nz=fbm(fp*.22)*.6+fbm(fp*.9+uTime*.3)*.4;
+    if(lp.x>-62.&&lp.x<63.){float d=abs(lp.y)-hw(lp.x); float bow=smoothstep(20.,60.,lp.x);
+      foam+=smoothstep(2.6+bow*3.,0.,d)*step(-1.5,d)*(.45+bow*.6);}
+    if(lp.x<-56.){float b=-56.-lp.x; float wdt=8.+b*.16;
+      foam+=smoothstep(wdt,wdt*.25,abs(lp.y))*exp(-b/260.)*1.15;
+      float arm=10.+b*.36; foam+=exp(-abs(abs(lp.y)-arm)/(1.4+b*.01))*exp(-b/320.)*.7;}
+    foam=clamp(foam*smoothstep(.35,.75,nz+foam*.3),0.,1.);
+    vec3 fc=mix(vec3(.92,.95,.97)*(.55+.45*lit)*(uHor*.3+.7),vec3(.25,.3,.38),uNight*.75);
+    col=mix(col,fc,foam*.92);
+    vec3 hz=skyCol(normalize(vec3(-V.x,.012,-V.z)));
+    col=mix(col,hz,1.-exp(-dist*.00105));
+    gl_FragColor=vec4(col,1.);
+  }`
+});
+const ocean = new T.Mesh(oceanGeo, oceanMat);
+scene.add(ocean);
+
+/* lights */
+const hemi = new T.HemisphereLight(0xffffff, 0x223344, 0.7);
+const sunL = new T.DirectionalLight(0xffffff, 1);
+scene.add(hemi, sunL, sunL.target);
+
+/* canvas textures */
+function cv(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.anisotropy = 4; return t; }
+
+const ship = new T.Group();
+scene.add(ship);
+const proc = new T.Group();
+ship.add(proc);
+
+/* hull: a deformed box, bow at +x */
+const HL = 120, HB = 20, HD = 15, BOT = -8;
+const SHIP = {len: 124, draft: 8};
+function wf(u, v) {
+  let w = 1;
+  if (u > 0.76) { const s = (u - 0.76) / 0.24; const top = 1 - Math.pow(s, 2.3) * 0.97, bot = 1 - Math.pow(s, 1.1) * 0.99; w = bot + (top - bot) * Math.pow(v, 0.75); }
+  if (u < 0.13) { const s = (0.13 - u) / 0.13; const top = 1 - 0.1 * s * s, bot = 1 - 0.8 * Math.pow(s, 1.3); w = bot + (top - bot) * Math.pow(v, 0.55); }
+  if (v < 0.22) w *= 0.8 + 0.2 * Math.sqrt(v / 0.22);
+  return Math.max(w, 0.012);
+}
+const hullGeo = new T.BoxGeometry(HL, HD, HB, 110, 16, 18);
+{
+  const p = hullGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i) - 0.5, z = p.getZ(i);
+    const u = (x + HL / 2) / HL, v = (y - BOT) / HD;
+    z *= wf(u, v);
+    if (u < 0.13) { const s = (0.13 - u) / 0.13; const fl = BOT + 7.5 * Math.pow(s, 1.5); y = fl + v * (7 - fl); }
+    if (u > 0.9) { const s2 = (u - 0.9) / 0.1; x -= (1 - v) * s2 * s2 * 7; }
+    if (u > 0.7) y += v * Math.pow((u - 0.7) / 0.3, 2) * 1.8;
+    p.setXYZ(i, x, y, z);
+  }
+  hullGeo.computeVertexNormals();
+}
+const hullTex = cv(8, 512, (g, w, h) => {
+  const wl = 1 - 8 / 15; // waterline from top
+  g.fillStyle = '#163552'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#e9e6de'; g.fillRect(0, h * (wl - 0.06), w, h * 0.035);
+  g.fillStyle = '#8a2b22'; g.fillRect(0, h * (wl - 0.025), w, h);
+  g.fillStyle = '#e9e6de'; g.fillRect(0, 0, w, h * 0.018);
+});
+const hullMat = new T.MeshLambertMaterial({map: hullTex});
+const deckMat = new T.MeshLambertMaterial({color: 0x4a5a54});
+const hull = new T.Mesh(hullGeo, [hullMat, hullMat, deckMat, hullMat, hullMat, hullMat]);
+proc.add(hull);
+
+/* name on the bow */
+const nameTex = cv(512, 96, (g, w, h) => { g.font = '700 70px Archivo, Arial, sans-serif'; g.fillStyle = '#f4f1ea'; g.textBaseline = 'middle'; g.fillText('IFEOMA', 10, h / 2 + 4); });
+for (const sd of [1, -1]) {
+  const m = new T.Mesh(new T.PlaneGeometry(13, 2.4), new T.MeshLambertMaterial({map: nameTex, transparent: true}));
+  m.position.set(26, 4.6, sd * 10.04);
+  if (sd < 0) { m.rotation.y = Math.PI; }
+  proc.add(m);
+}
+
+/* superstructure */
+const winTex = (lit) => cv(256, 256, (g, w, h) => {
+  g.fillStyle = lit ? '#000' : '#eceae4'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 10; c++) {
+    const on = Math.random() < 0.45;
+    g.fillStyle = lit ? (on ? '#ffcf7a' : '#000') : '#26313b';
+    g.fillRect(c * 25 + 7, r * 42 + 14, 13, 16);
+  }
+});
+const supMat = new T.MeshLambertMaterial({map: winTex(false), emissive: 0xffffff, emissiveMap: winTex(true), emissiveIntensity: 0});
+const whiteMat = new T.MeshLambertMaterial({color: 0xeceae4});
+const darkMat = new T.MeshLambertMaterial({color: 0x1d2329});
+const accMat = new T.MeshLambertMaterial({color: 0xff5a1f});
+function box(w, h, d, mat, x, y, z) { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); proc.add(m); return m; }
+box(11, 13, 16, supMat, -44, 13.5, 0);
+box(9, 2.4, 25, whiteMat, -42.5, 21.2, 0);
+const glassTex = cv(256, 32, (g, w, h) => { g.fillStyle = '#eceae4'; g.fillRect(0, 0, w, h); g.fillStyle = '#18222b'; g.fillRect(0, 6, w, 18); g.fillStyle = '#3a4a57'; for (let i = 0; i < w; i += 16) g.fillRect(i, 6, 2, 18); });
+const glassLit = cv(256, 32, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#4a7a7a'; g.fillRect(0, 6, w, 18); });
+const bridgeMat = new T.MeshLambertMaterial({map: glassTex, emissive: 0xffffff, emissiveMap: glassLit, emissiveIntensity: 0});
+box(9.4, 2.8, 25.4, bridgeMat, -42.3, 23.8, 0);
+box(10, 0.5, 26, whiteMat, -42.5, 25.45, 0);
+box(1, 5, 1, darkMat, -45, 28, 0);
+box(0.6, 0.6, 7, darkMat, -45, 30, 0);
+const radar = box(0.4, 0.5, 6, darkMat, -43.5, 28.2, 0);
+box(4, 13, 4.5, accMat, -54, 13.5, 0);
+box(4.1, 2, 4.6, darkMat, -54, 20.5, 0);
+box(4.12, 1.2, 4.62, whiteMat, -54, 16.4, 0);
+box(14, 2.2, 15, whiteMat, -51, 8, 0);
+/* foremast and stern staff */
+box(0.5, 9, 0.5, whiteMat, 56, 12, 0);
+box(0.3, 7.6, 0.3, whiteMat, -58.4, 10.6, 0);
+
+/* ensign flag: Panama then Malawi */
+const flagPanama = cv(240, 160, (g, w, h) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#d21034'; g.fillRect(w / 2, 0, w / 2, h / 2);
+  g.fillStyle = '#005293'; g.fillRect(0, h / 2, w / 2, h / 2);
+  const star = (cx, cy, r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.4 : r; g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.fill(); };
+  star(w / 4, h / 4, 22, '#005293'); star(w * 3 / 4, h * 3 / 4, 22, '#d21034');
+});
+const flagMalawi = cv(240, 160, (g, w, h) => {
+  const s = h / 3;
+  g.fillStyle = '#000'; g.fillRect(0, 0, w, s);
+  g.fillStyle = '#ce1126'; g.fillRect(0, s, w, s);
+  g.fillStyle = '#339e35'; g.fillRect(0, s * 2, w, s);
+  g.save(); g.beginPath(); g.rect(0, 0, w, s); g.clip();
+  const cx = w / 2, cy = s * 1.02;
+  g.fillStyle = '#ce1126';
+  for (let i = 0; i < 31; i++) { const a = Math.PI + (i + 0.5) * Math.PI / 31; g.beginPath(); g.moveTo(cx + Math.cos(a - 0.035) * 22, cy + Math.sin(a - 0.035) * 22); g.lineTo(cx + Math.cos(a) * 44, cy + Math.sin(a) * 44); g.lineTo(cx + Math.cos(a + 0.035) * 22, cy + Math.sin(a + 0.035) * 22); g.fill(); }
+  g.beginPath(); g.arc(cx, cy, 24, Math.PI, 2 * Math.PI); g.fill(); g.restore();
+});
+const flagGeo = new T.PlaneGeometry(6, 4, 14, 6);
+flagGeo.translate(-3, 0, 0);
+const flagBase = flagGeo.attributes.position.array.slice();
+const flagMat = new T.MeshLambertMaterial({map: flagPanama, side: T.DoubleSide});
+const flag = new T.Mesh(flagGeo, flagMat);
+flag.position.set(-58.6, 12, 0);
+ship.add(flag);
+
+/* containers */
+const cTex = cv(64, 32, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 4) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(x, 0, 2, h); } g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, w, 2); g.fillRect(0, h - 2, w, 2); g.fillRect(0, 0, 2, h); g.fillRect(w - 2, 0, 2, h); });
+const CL = 4.85, CH = 1.05, CW = 0.98;
+const deckHW = x => { const u = (x + HL / 2) / HL; return HB / 2 * wf(u, 1); };
+const slots = [];
+let rnd = 7; const R = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+const bays = [];
+for (let x = -35.5; x < 55; x += CL + 0.45) bays.push(x);
+bays.forEach((bx, bi) => {
+  const hw = Math.min(deckHW(bx - CL / 2), deckHW(bx + CL / 2)) - 0.7;
+  const rows = Math.max(0, Math.floor(hw * 2 / (CW + 0.06)));
+  const shape = bi > bays.length - 4 ? 3 : 5 + Math.floor(R() * 3);
+  for (let r = 0; r < rows; r++) {
+    const z = -((rows - 1) / 2) * (CW + 0.06) + r * (CW + 0.06);
+    const edge = Math.abs(z) / Math.max(hw, 1);
+    let tiers = shape - (edge > 0.8 ? 1 : 0) - (R() < 0.12 ? 1 : 0);
+    for (let t = 0; t < tiers; t++) slots.push({x: bx, y: 7.2 + 0.25 + CH / 2 + t * CH, z, bi});
+  }
+});
+const pal = ['#1f5aa6', '#b5302a', '#2f7d5b', '#d9d4c7', '#e07b28', '#5b6670', '#7a1f2b', '#2a8fa3', '#c9a23a', '#3b3f45', '#1f5aa6', '#b5302a'];
+const gradeC = ['#ff5a1f', '#ffb347', '#8fb0c4', '#46525f'].map(c => new T.Color(c));
+const cGeo = new T.BoxGeometry(CL, CH * 0.97, CW);
+const cMat = new T.MeshLambertMaterial({map: cTex});
+const boxes = new T.InstancedMesh(cGeo, cMat, slots.length);
+const baseC = [], gradeOf = [];
+{
+  const m = new T.Matrix4();
+  slots.forEach((s, i) => {
+    m.makeTranslation(s.x, s.y, s.z); boxes.setMatrixAt(i, m);
+    const c = new T.Color(pal[Math.floor(R() * pal.length)]); c.offsetHSL(0, 0, (R() - 0.5) * 0.06);
+    baseC.push(c);
+    const f = 1 - s.bi / (bays.length - 1); // 1 at stern, 0 at bow
+    gradeOf.push(gradeC[Math.max(0, Math.min(3, Math.floor(f * 4 + (R() - 0.5) * 0.5)))]);
+    boxes.setColorAt(i, c);
+  });
+}
+proc.add(boxes);
+box(92, 0.35, 18.5, new T.MeshLambertMaterial({color: 0x30403c}), 10, 7.3, 0);
+
+/* nav lights */
+const glowTex = cv(64, 64, (g, w, h) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.6)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+const lights = [];
+function lamp(x, y, z, col, s) { const sp = new T.Sprite(new T.SpriteMaterial({map: glowTex, color: col, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0})); sp.position.set(x, y, z); sp.scale.setScalar(s); sp.userData.s = s; ship.add(sp); lights.push(sp); }
+lamp(-45, 31, 0, 0xffffff, 3); lamp(56, 17, 0, 0xffffff, 3);
+lamp(-42.5, 23.5, -12.9, 0xff3030, 2.6); lamp(-42.5, 23.5, 12.9, 0x30ff70, 2.6);
+lamp(-58.4, 14.2, 0, 0xffffff, 2);
+const floods = [];
+for (let x = -30; x < 54; x += 12) { lamp(x, 15.5, 9, 0xffd28a, 5); lamp(x, 15.5, -9, 0xffd28a, 5); floods.push(lights[lights.length - 1], lights[lights.length - 2]); }
+
+/* camera path: [position, target, card side, time of day] */
+const K = [
+  [[96, 9, 50], [0, 11, 0], -0.85, 0.04],
+  [[30, 3.5, 40], [-6, 8, 0], -1, 0.17],
+  [[-104, 19, -44], [-56, 12, 0], 1, 0.28],
+  [[-50, 30, 26], [14, 9, 0], -1, 0.35],
+  [[72, 58, -64], [0, 4, 0], 1, 0.42],
+  [[4, 128, 34], [6, 0, 0], -1, 0.38],
+  [[-122, 10, 28], [-40, 7, 0], 1, 0.6],
+  [[46, 22, 76], [0, 7, 0], -1, 0.68],
+  [[135, 26, 100], [0, -38, 0], 0, 0.98]
+];
+const posC = new T.CatmullRomCurve3(K.map(k => new T.Vector3(...k[0])), false, 'catmullrom', 0.4);
+const tgtC = new T.CatmullRomCurve3(K.map(k => new T.Vector3(...k[1])), false, 'catmullrom', 0.4);
+const lerpArr = (t, j) => { const i = Math.min(K.length - 2, Math.floor(t)), f = t - i; return K[i][j] + (K[Math.min(K.length - 1, i + 1)][j] - K[i][j]) * f; };
+
+const tmpC = new T.Color(), v3 = new T.Vector3();
+function palette(tod) {
+  let i = 0; while (i < P.length - 2 && tod > P[i + 1].t) i++;
+  const a = P[i], b = P[i + 1], f = Math.min(1, Math.max(0, (tod - a.t) / (b.t - a.t)));
+  U.uZen.value.copy(a.zen).lerp(b.zen, f);
+  U.uHor.value.copy(a.hor).lerp(b.hor, f);
+  U.uSunCol.value.copy(a.sun).lerp(b.sun, f);
+  U.uDeep.value.copy(a.deep).lerp(b.deep, f);
+  U.uSunDir.value.copy(a.dir).lerp(b.dir, f).normalize();
+  const night = Math.min(1, Math.max(0, (tod - 0.72) / 0.22));
+  U.uNight.value = night;
+  sunL.color.copy(U.uSunCol.value); sunL.intensity = a.sunI + (b.sunI - a.sunI) * f;
+  sunL.position.copy(U.uSunDir.value).multiplyScalar(200);
+  hemi.color.copy(U.uZen.value).lerp(U.uHor.value, 0.5); hemi.groundColor.copy(U.uDeep.value);
+  hemi.intensity = a.amb + (b.amb - a.amb) * f;
+  scene.fog.color.copy(U.uHor.value);
+  supMat.emissiveIntensity = night * 1.2; bridgeMat.emissiveIntensity = night * 0.9;
+  lights.forEach(l => { l.material.opacity = night; l.scale.setScalar(l.userData.s * (0.6 + night * 0.6)); });
+}
+
+let W = 0, H = 0;
+function resize() {
+  W = innerWidth; H = innerHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+let cur = sectionT(), last = performance.now(), time = 0, flagState = 0, flagAnim = 1, gradeLast = -1;
+const flg = document.getElementById('flg');
+const sog = document.getElementById('sog');
+const tg = new T.Vector3(), cp = new T.Vector3();
+let viewSide = 0, ready = false;
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  time += reduce ? 0 : dt;
+  const target = sectionT();
+  cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 2.6));
+  const u = cur / (K.length - 1);
+  posC.getPoint(Math.min(1, Math.max(0, u)), cp);
+  tgtC.getPoint(Math.min(1, Math.max(0, u)), tg);
+
+  /* portrait screens: step back so the ship fits, and lift it above the card */
+  const asp = W / H;
+  if (asp < 1.1) {
+    const k = Math.pow(1.1 / asp, 0.85);
+    v3.copy(cp).sub(tg); const d = v3.length();
+    cp.copy(tg).addScaledVector(v3, k);
+    tg.y -= d * k * 0.2;
+  }
+  /* drift: the camera breathes a little */
+  cp.x += Math.sin(time * 0.21) * 1.2; cp.y += Math.sin(time * 0.33) * 0.6;
+  camera.position.copy(cp);
+  camera.lookAt(tg);
+
+  const side = asp > 1.1 ? lerpArr(cur, 2) : 0;
+  viewSide += (side - viewSide) * Math.min(1, dt * 3);
+  if (Math.abs(viewSide) > 0.002) camera.setViewOffset(W, H, viewSide * W * 0.17, 0, W, H); else camera.clearViewOffset();
+
+  palette(lerpArr(cur, 3));
+  U.uTime.value = time; U.uFlow.value = time * 7.5; U.uCam.value.copy(camera.position);
+  sky.position.copy(camera.position);
+  ocean.position.x = Math.round(camera.position.x / 40) * 40; ocean.position.z = Math.round(camera.position.z / 40) * 40;
+
+  /* the ship rides the swell */
+  ship.position.y = Math.sin(time * 0.55) * 0.35;
+  ship.rotation.z = Math.sin(time * 0.42) * 0.008;
+  ship.rotation.x = Math.sin(time * 0.33 + 1) * 0.014;
+  radar.rotation.y = time * 1.6;
+
+  /* flag: flies Panama, changes to Malawi in the sanctions section */
+  const want = cur > 1.75 ? 1 : 0;
+  if (want !== flagState) { flagState = want; flagAnim = 0; }
+  if (flagAnim < 1) {
+    flagAnim = Math.min(1, flagAnim + dt / 1.4);
+    const k = flagAnim < 0.5 ? flagAnim * 2 : (1 - flagAnim) * 2;
+    flag.position.y = 12 - k * 4;
+    flag.scale.y = 1 - k * 0.6;
+    if (flagAnim >= 0.5 && flagMat.map !== (flagState ? flagMalawi : flagPanama)) { flagMat.map = flagState ? flagMalawi : flagPanama; flagMat.needsUpdate = true; flg.textContent = flagState ? 'Malawi' : 'Panama'; }
+  }
+  const fa = flagGeo.attributes.position;
+  for (let i = 0; i < fa.count; i++) { const x = flagBase[i * 3], y = flagBase[i * 3 + 1]; fa.setZ(i, Math.sin(x * 1.6 + time * 7) * 0.22 * (-x / 6) + Math.sin(y * 2 + time * 5) * 0.05 * (-x / 6)); }
+  fa.needsUpdate = true;
+
+  /* containers recolour into account grades in the revenue section */
+  const gm = Math.max(0, Math.min(1, 1.6 - Math.abs(cur - 5) * 1.6));
+  if (Math.abs(gm - gradeLast) > 0.004) {
+    gradeLast = gm;
+    for (let i = 0; i < baseC.length; i++) { tmpC.copy(baseC[i]).lerp(gradeOf[i], gm); boxes.setColorAt(i, tmpC); }
+    boxes.instanceColor.needsUpdate = true;
+    for (const t of tintMats) t.m.color.copy(t.base).lerp(t.g, gm);
+  }
+  sog.textContent = (14.2 + Math.sin(time * 0.4) * 0.2).toFixed(1);
+
+  renderer.render(scene, camera);
+  if (!ready) { ready = true; document.body.classList.add('ready'); }
+  if (!document.hidden) requestAnimationFrame(frame);
+}
+/* real ship model: "A Full Container Ship" by Mixmamo.studio, CC BY */
+const tintMats = [];
+let model = null;
+if (T.GLTFLoader) {
+  proc.visible = false;
+  const loadShip = (ok, fail) => {
+    const sc = document.createElement('script'); sc.src = 'ship-model.js'; sc.async = true;
+    sc.onload = () => { try { const bin = atob(window.SHIP_B64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); window.SHIP_B64 = null; new T.GLTFLoader().parse(u8.buffer, '', ok, fail); } catch (e) { fail(e); } };
+    sc.onerror = fail; document.body.appendChild(sc);
+  };
+  loadShip(g => {
+    model = g.scene;
+    model.updateMatrixWorld(true);
+    let bb = new T.Box3().setFromObject(model), sz = bb.getSize(new T.Vector3());
+    const longX = sz.x >= sz.z;
+    if (!longX) model.rotation.y = Math.PI / 2;
+    model.updateMatrixWorld(true);
+    bb = new T.Box3().setFromObject(model); sz = bb.getSize(new T.Vector3());
+    /* find the stern: the tallest parts (bridge, funnel) sit aft */
+    const hi = bb.max.y - sz.y * 0.12; let sx = 0, sn = 0; const pv = new T.Vector3();
+    model.traverse(o => { if (!o.isMesh) return; const pa = o.geometry.attributes.position; for (let i = 0; i < pa.count; i += 7) { pv.fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld); if (pv.y > hi) { sx += pv.x; sn++; } } });
+    const cx = (bb.min.x + bb.max.x) / 2;
+    if (sn && sx / sn > cx) model.rotation.y += Math.PI;
+    model.updateMatrixWorld(true);
+    bb = new T.Box3().setFromObject(model); sz = bb.getSize(new T.Vector3());
+    const k = SHIP.len / sz.x;
+    model.scale.setScalar(k);
+    const c = bb.getCenter(new T.Vector3());
+    const wrap = new T.Group(); wrap.add(model);
+    model.position.set(-c.x * k, -bb.min.y * k - SHIP.draft, -c.z * k);
+    ship.add(wrap);
+    wrap.updateMatrixWorld(true);
+    const mats = new Map();
+    model.traverse(o => {
+      if (!o.isMesh) return;
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      const out = list.map(m => {
+        for (const key of ['map', 'emissiveMap']) if (m[key]) { m[key].encoding = T.LinearEncoding; m[key].anisotropy = 4; m[key].needsUpdate = true; }
+        if ('metalness' in m) { m.metalness = Math.min(m.metalness, 0.25); m.roughness = Math.max(m.roughness, 0.55); }
+        if (/container/i.test(m.name) || (m.map && /container/i.test(m.map.name || ''))) {
+          const box3 = new T.Box3().setFromObject(o), mc = box3.getCenter(new T.Vector3());
+          const f = 1 - (mc.x + SHIP.len / 2) / SHIP.len;
+          const cm = m.clone(); tintMats.push({m: cm, base: cm.color.clone(), g: gradeC[Math.max(0, Math.min(3, Math.floor(f * 4)))]});
+          return cm;
+        }
+        return m;
+      });
+      o.material = Array.isArray(o.material) ? out : out[0];
+    });
+    gradeLast = -1;
+    /* move lamps and the ensign onto the model */
+    const wb = new T.Box3().setFromObject(wrap), H0 = wb.max.y, L0 = wb.min.x, Z0 = wb.max.z;
+    floods.forEach(l => { l.userData.s = 3; l.position.y = H0 * 0.42; l.position.z = Math.sign(l.position.z) * (Z0 - 1); });
+    lights[0].position.set(L0 + SHIP.len * 0.13, H0 - 1, 0);
+    lights[1].position.set(wb.max.x - 6, H0 * 0.55, 0);
+    lights[2].position.set(L0 + SHIP.len * 0.15, H0 * 0.62, -Z0 - 0.5);
+    lights[3].position.set(L0 + SHIP.len * 0.15, H0 * 0.62, Z0 + 0.5);
+    lights[4].visible = false;
+    console.log('bb', JSON.stringify(wb));
+    console.log('ship loaded', JSON.stringify({sz: sz.toArray().map(v => +(v * k).toFixed(1)), tint: tintMats.length}));
+  }, () => { proc.visible = true; });
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); requestAnimationFrame(frame); } });
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
